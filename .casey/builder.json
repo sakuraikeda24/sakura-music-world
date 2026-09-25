@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "allowedPathPrefixes": [
+    "src"
+  ],
+  "testCommands": [
+    "npm install --no-audit --no-fund",
+    "npm run build"
+  ],
+  "maxChangedFiles": 4,
+  "maxFileBytes": 30000,
+  "largeFilePatch": {
+    "enabled": true,
+    "maxSourceBytes": 262144,
+    "maxPatchedFiles": 2,
+    "maxOperationsPerFile": 6
+  }
+}
