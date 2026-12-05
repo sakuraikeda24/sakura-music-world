@@ -3632,7 +3632,7 @@ Vocal / 演唱 / 歌：AI
 爱的麻醉 最后一回`
   },
       {
-    id: 13,
+    id: 56,
     title: "那些父亲没说的话",
     file: "https://media.sakuramusicworld.com/naxiefuqinmeishuodehua.mp3",
     lyrics: `Composer / 作曲：Sakura Ikeda（池田樱子・池田さくら）  
