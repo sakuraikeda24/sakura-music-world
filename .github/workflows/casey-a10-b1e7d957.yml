@@ -1,0 +1,27 @@
+name: 'casey-a10-b1e7d957'
+
+on:
+  push:
+    branches:
+      - 'casey/a10/80f7982a-b1e7d957'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 'npm install --no-audit --no-fund'
+        run: |
+          npm install --no-audit --no-fund
+      - name: 'npm run build'
+        run: |
+          npm run build

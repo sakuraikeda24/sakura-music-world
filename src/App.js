@@ -4367,8 +4367,37 @@ const stopAllMedia = (currentElement) => {
     className="ghost-button small"
     onClick={() => {
       const url = `${window.location.origin}/?song=${song.id}`;
-      navigator.clipboard.writeText(url);
-      alert("Link copied!");
+      const fallbackCopy = () => {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      };
+      const showSuccess = () => alert("Link copied!");
+      const showFailure = () =>
+        alert("Copy failed. Please copy this link manually: " + url);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(url)
+          .then(showSuccess)
+          .catch(() => {
+            if (!fallbackCopy()) showFailure();
+          });
+      } else {
+        if (fallbackCopy()) showSuccess();
+        else showFailure();
+      }
     }}
   >
     Share
@@ -4436,8 +4465,37 @@ const stopAllMedia = (currentElement) => {
   className="ghost-button small"
   onClick={() => {
     const url = `${window.location.origin}/?video=${video.id}`;
-    navigator.clipboard.writeText(url);
-    alert("Link copied!");
+    const fallbackCopy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    };
+    const showSuccess = () => alert("Link copied!");
+    const showFailure = () =>
+      alert("Copy failed. Please copy this link manually: " + url);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard
+        .writeText(url)
+        .then(showSuccess)
+        .catch(() => {
+          if (!fallbackCopy()) showFailure();
+        });
+    } else {
+      if (fallbackCopy()) showSuccess();
+      else showFailure();
+    }
   }}
 >
   Share
