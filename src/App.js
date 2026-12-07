@@ -4471,7 +4471,10 @@ const stopAllMedia = (currentElement) => {
               <button
                 key={item.id}
                 className="gallery-card"
-                onClick={() => setActiveMedia(item)}
+                onClick={(e) => {
+                  window.__galleryTrigger = e.currentTarget;
+                  setActiveMedia(item);
+                }}
                 aria-label={item.alt}
               >
                {item.type === "image" ? (
@@ -4508,14 +4511,30 @@ const stopAllMedia = (currentElement) => {
       </main>
 
       {activeMedia && (
-        <div className="media-modal" onClick={() => setActiveMedia(null)}>
+        <div
+          className="media-modal"
+          role="dialog"
+          aria-modal="true"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              if (window.__galleryTrigger) window.__galleryTrigger.focus();
+              setActiveMedia(null);
+            }
+          }}
+          onClick={() => setActiveMedia(null)}
+        >
           <div
             className="media-modal-content"
+            tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
           >
             <button
               className="modal-close"
-              onClick={() => setActiveMedia(null)}
+              autoFocus
+              onClick={() => {
+                if (window.__galleryTrigger) window.__galleryTrigger.focus();
+                setActiveMedia(null);
+              }}
             >
               {t.close}
             </button>
