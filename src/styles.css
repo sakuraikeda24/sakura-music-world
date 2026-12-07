@@ -634,3 +634,9 @@ text-align: center;
     background-position: 0 0, 0 400px;
   }
 }
+
+.modal-close:focus-visible,
+.gallery-card:focus-visible {
+  outline: 3px solid #8b5cf6;
+  outline-offset: 2px;
+}

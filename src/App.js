@@ -4274,6 +4274,26 @@ const stopAllMedia = (currentElement) => {
     }
   });
 };
+  const closeMediaRef = useRef(null);
+  const lastTriggerRef = useRef(null);
+  useEffect(() => {
+    if (activeMedia) {
+      lastTriggerRef.current = document.activeElement;
+      const timer = setTimeout(() => {
+        if (closeMediaRef.current) {
+          closeMediaRef.current.focus();
+        }
+      }, 0);
+      return () => clearTimeout(timer);
+    }
+    return undefined;
+  }, [activeMedia]);
+  const closeMediaModal = () => {
+    setActiveMedia(null);
+    if (lastTriggerRef.current && typeof lastTriggerRef.current.focus === "function") {
+      lastTriggerRef.current.focus();
+    }
+  };
   return (
     <div className="page">
       <main className="container">
@@ -4508,14 +4528,35 @@ const stopAllMedia = (currentElement) => {
       </main>
 
       {activeMedia && (
-        <div className="media-modal" onClick={() => setActiveMedia(null)}>
+        <div
+          className="media-modal"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => closeMediaModal()}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              e.preventDefault();
+              closeMediaModal();
+            } else if (e.key === "Tab") {
+              // Focus trap: the close button is the only focusable element in the
+              // lightbox chrome. Cross-origin iframes cannot receive keyboard focus
+              // from the parent document, so Escape/Tab handling is limited to the
+              // lightbox chrome.
+              e.preventDefault();
+              if (closeMediaRef.current) {
+                closeMediaRef.current.focus();
+              }
+            }
+          }}
+        >
           <div
             className="media-modal-content"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               className="modal-close"
-              onClick={() => setActiveMedia(null)}
+              ref={closeMediaRef}
+              onClick={closeMediaModal}
             >
               {t.close}
             </button>
